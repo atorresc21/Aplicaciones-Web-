@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurante - Sistema de Pedidos</title>
+    <style>
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right, #141e30, #243b55);
+            margin: 0;
+            padding: 0;
+            color: white;
+            text-align: center;
+        }
+        .contenedor{
+            width: 95%;
+            margin: 30px auto;
+        }
+        .card{
+            background: white;
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            width: 420px;
+        }
+        input, select{
+            width: 90%;
+            padding: 8px;
+            margin: 8px;
+        }
+        button{
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+            color: white;
+        }
+        .btn-enviar{
+            background: #243b55;
+        }
+        .btn-eliminar{
+            background: #c0392b;
+        }
+        .btn-recibido{
+            background: #27ae60;
+        }
+        .pedido{
+            background: #f4f4f4;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .recibido{
+            background: #d4edda;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Sistema Cliente - Servidor Restaurante</h1>
+
+<div class="contenedor">
+
+    <div class="card">
+        <h3>Tomar Pedido</h3>
+
+        <input type="text" id="cliente" placeholder="Nombre del cliente">
+
+        <select id="comida">
+            <option>Hamburguesa</option>
+            <option>Pizza</option>
+            <option>Perro Caliente</option>
+            <option>Salchipapa</option>
+        </select>
+
+        <input type="number" id="cantidadComida" placeholder="Cantidad de comida">
+
+        <select id="bebida">
+            <option>Coca-Cola</option>
+            <option>Cuatro</option>
+            <option>Cola Román</option>
+            <option>Big Cola</option>
+            <option>Postobón</option>
+        </select>
+
+        <input type="number" id="cantidadBebida" placeholder="Cantidad de bebida">
+
+        <button class="btn-enviar" onclick="hacerPedido()">Enviar Pedido</button>
+    </div>
+
+    <div class="card">
+        <h3>Pedidos</h3>
+        <div id="listaPedidos"></div>
+    </div>
+
+</div>
+
+<script>
+var pedidos = [];
+
+function hacerPedido(){
+    navegador();
+}
+
+function navegador(){
+    servidor();
+}
+
+function servidor(){
+    var nombre = document.getElementById("cliente").value;
+    var comida = document.getElementById("comida").value;
+    var cantidadComida = document.getElementById("cantidadComida").value;
+    var bebida = document.getElementById("bebida").value;
+    var cantidadBebida = document.getElementById("cantidadBebida").value;
+
+    var pedido = {
+        cliente: nombre,
+        comida: comida,
+        cantidadComida: cantidadComida,
+        bebida: bebida,
+        cantidadBebida: cantidadBebida,
+        estado: "Pendiente"
+    };
+
+    baseDatos(pedido);
+}
+
+function baseDatos(pedido){
+    pedidos.push(pedido);
+    mostrarPedidos();
+}
+
+function mostrarPedidos(){
+    var lista = document.getElementById("listaPedidos");
+    lista.innerHTML = "";
+
+    for(var i=0; i<pedidos.length; i++){
+        var claseEstado = "";
+        if(pedidos[i].estado == "Recibido"){
+            claseEstado = "recibido";
+        }
+
+        lista.innerHTML += 
+        "<div class='pedido "+claseEstado+"'>" +
+        "Cliente: " + pedidos[i].cliente + "<br>" +
+        "Comida: " + pedidos[i].comida + "<br>" +
+        "Cantidad comida: " + pedidos[i].cantidadComida + "<br>" +
+        "Bebida: " + pedidos[i].bebida + "<br>" +
+        "Cantidad bebida: " + pedidos[i].cantidadBebida + "<br>" +
+        "Estado: " + pedidos[i].estado + "<br>" +
+        "<button class='btn-recibido' onclick='marcarRecibido("+i+")'>Pedido Recibido</button>" +
+        "<button class='btn-eliminar' onclick='eliminarPedido("+i+")'>Eliminar</button>" +
+        "</div>";
+    }
+}
+
+function eliminarPedido(indice){
+    pedidos.splice(indice,1);
+    mostrarPedidos();
+}
+
+function marcarRecibido(indice){
+    pedidos[indice].estado = "Recibido";
+    mostrarPedidos();
+}
+</script>
+
+</body>
+</html>
